@@ -107,20 +107,15 @@ docker buildx imagetools inspect ghcr.io/astral-sh/uv:<tag>
 Use the multi-architecture index digest unless the image is intentionally
 limited to one platform.
 
-Keep apt packages version-pinned so `hadolint` can verify the Dockerfile:
+The builder and runtime resolve Ubuntu packages from `UBUNTU_SNAPSHOT` in the
+Dockerfile, using the signed [Ubuntu Snapshot Service][ubuntu-snapshot].
+When advancing it, choose a timestamp at least seven days old. Review the
+resolved package versions and Ubuntu security notices before building, then
+confirm the installed versions with `dpkg-query -W` in both image stages.
+The APT installs use only Ubuntu's snapshot. The pinned CUDA image supplies
+CUDA and cuDNN.
 
-```dockerfile
-apt-get install -y --no-install-recommends \
-    ca-certificates=<version> \
-    ffmpeg=<version>
-```
-
-To find apt candidate versions for the pinned CUDA runtime image:
-
-```shell
-docker run --rm 'nvidia/cuda:<tag>@sha256:<digest>' bash -lc \
-  'set -euo pipefail; apt-get update >/dev/null; apt-cache policy ca-certificates ffmpeg git libgl1 libglib2.0-0t64 libsm6 libxext6 libxrender1'
-```
+[ubuntu-snapshot]: https://snapshot.ubuntu.com/
 
 ComfyUI stores its local database outside the model and output directories by
 default. This image keeps runtime data under `/data`, so the entrypoint should
@@ -177,8 +172,8 @@ docker build --check .
 
 Both commands should complete without warnings for routine updates.
 
-If `hadolint` reports `DL3008`, pin the affected apt package versions.
-If it reports `DL3003` or `SC2164` around a `cd`, prefer `git -C` or `WORKDIR`
+The Dockerfile suppresses `DL3008` for the two snapshot-backed installation blocks.
+If hadolint reports `DL3003` or `SC2164` around a `cd`, prefer `git -C` or `WORKDIR`
 instead of changing directories inside a shell block.
 
 ## 6. Build the image
