@@ -3,8 +3,8 @@
 ARG CUDA_RUNTIME_IMAGE=nvidia/cuda:13.3.1-cudnn-runtime-ubuntu24.04@sha256:2c9730db1d78ce3a7503a2f4ff2d64add3e7d1a47d57da504376192dda335242
 ARG UV_IMAGE=ghcr.io/astral-sh/uv:0.13.1@sha256:4a1f3666816dafadd20ceb71eac9a7d56d7ef30279f7d64048519ab901ada336
 ARG PYTHON_VERSION=3.12.15
-# Review the signed Ubuntu archive before advancing the snapshot.
-ARG UBUNTU_SNAPSHOT=20261122T120000Z
+# Maintainer-approved cooldown exception for this snapshot to retain security fixes.
+ARG UBUNTU_SNAPSHOT=20261126T000000Z
 ARG COMFYUI_REPO=https://github.com/Comfy-Org/ComfyUI.git
 ARG COMFYUI_COMMIT=a277b5bf213e8a44fa34817b7770b54f86ef4cea
 
