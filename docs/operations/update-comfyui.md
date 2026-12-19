@@ -274,7 +274,7 @@ Commit the completed update after the checks pass:
 
 ```shell
 git add CHANGELOG.md Dockerfile pyproject.toml uv.lock
-# If this procedure changed, also stage docs/update-comfyui.md.
+# If this procedure changed, also stage docs/operations/update-comfyui.md.
 git commit -m "build: update ComfyUI to vX.Y.Z"
 ```
 
